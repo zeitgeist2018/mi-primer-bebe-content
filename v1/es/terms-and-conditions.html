@@ -44,6 +44,9 @@
             border-left: 4px solid #2c3e50;
             margin: 20px 0;
         }
+        .only-ios { display: none; }
+        body.store-ios .only-ios { display: revert; }
+        body.store-ios .only-android { display: none; }
     </style>
 </head>
 <body>
@@ -67,13 +70,16 @@
 <h2>3. Suscripciones y Pagos</h2>
 <p>La aplicación ofrece funciones Premium mediante suscripciones gestionadas por terceros:</p>
 <ul>
-    <li><strong>Procesamiento de Pagos:</strong> Los cobros se realizan a través de Google Play Store. El Desarrollador no gestiona ni almacena datos bancarios.</li>
-    <li><strong>Suscripción y Renovación:</strong> Las suscripciones se renuevan automáticamente a menos que se desactiven en la configuración de Google Play al menos 24 horas antes del vencimiento del periodo actual.</li>
+    <li class="only-android"><strong>Procesamiento de Pagos:</strong> Los cobros se realizan a través de Google Play Store. El Desarrollador no gestiona ni almacena datos bancarios.</li>
+    <li class="only-ios"><strong>Procesamiento de Pagos:</strong> Los cobros se realizan a través de la App Store de Apple. El Desarrollador no gestiona ni almacena datos bancarios.</li>
+    <li class="only-android"><strong>Suscripción y Renovación:</strong> Las suscripciones se renuevan automáticamente a menos que se desactiven en la configuración de Google Play al menos 24 horas antes del vencimiento del periodo actual.</li>
+    <li class="only-ios"><strong>Suscripción y Renovación:</strong> Las suscripciones se renuevan automáticamente a menos que se desactiven en los ajustes de su ID de Apple (Suscripciones) al menos 24 horas antes del vencimiento del periodo actual.</li>
     <li><strong>Validación:</strong> Utilizamos RevenueCat para verificar el estado de su suscripción. El acceso a las funciones Premium depende de la validación técnica de este servicio.</li>
 </ul>
 
 <h2>4. Reembolsos y Cancelaciones</h2>
-<p>Dado que las transacciones se realizan en la plataforma de Google, cualquier solicitud de reembolso debe tramitarse directamente a través de Google Play Store.</p>
+<p class="only-android">Dado que las transacciones se realizan en la plataforma de Google, cualquier solicitud de reembolso debe tramitarse directamente a través de Google Play Store.</p>
+<p class="only-ios">Dado que las transacciones se realizan en la plataforma de Apple, cualquier solicitud de reembolso debe tramitarse directamente a través de Apple (reportaproblem.apple.com).</p>
 
 <h2>5. Herramientas de entretenimiento</h2>
 <p>La aplicación incluye herramientas como el predictor del color de ojos y «¿A quién se parece?». Son <strong>solo por diversión</strong>: sus resultados son estimaciones sin base médica ni genética rigurosa, pueden ser erróneos y no deben usarse para tomar decisiones de salud ni de ningún otro tipo. «¿A quién se parece?» compara proporciones de las caras en las fotos y no determina ni demuestra parentesco alguno.</p>
@@ -104,5 +110,9 @@
     &copy; 2026 Recién nacido: Tomas y Sueño. Desarrollado por Wolf Apps Development. Todos los derechos reservados.
 </div>
 
+<script>
+    // Android loads this page without a parameter (and without scripts); the iPhone app adds ?store=ios
+    if (new URLSearchParams(location.search).get('store') === 'ios') document.body.classList.add('store-ios');
+</script>
 </body>
 </html>

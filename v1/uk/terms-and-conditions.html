@@ -11,6 +11,9 @@
         p { margin-bottom: 15px; }
         .footer { margin-top: 50px; font-size: 0.9em; color: #7f8c8d; text-align: center; }
         .notice { border: 2px solid #e74c3c; padding: 15px; background-color: #fdf2f2; border-radius: 5px; margin-bottom: 20px; }
+        .only-ios { display: none; }
+        body.store-ios .only-ios { display: revert; }
+        body.store-ios .only-android { display: none; }
     </style>
 </head>
 <body>
@@ -34,13 +37,16 @@
 <h2>3. Підписки та платежі</h2>
 <p>Додаток пропонує преміум-функції за підпискою через сторонні сервіси:</p>
 <ul>
-    <li><strong>Обробка платежів:</strong> Оплата здійснюється через <strong>Google Play Store</strong>. Розробник не керує та не зберігає банківські дані користувачів.</li>
-    <li><strong>Продовження підписки:</strong> Підписки продовжуються автоматично, якщо їх не скасувати в налаштуваннях Google Play принаймні за 24 години до закінчення поточного періоду.</li>
+    <li class="only-android"><strong>Обробка платежів:</strong> Оплата здійснюється через <strong>Google Play Store</strong>. Розробник не керує та не зберігає банківські дані користувачів.</li>
+    <li class="only-ios"><strong>Обробка платежів:</strong> Оплата здійснюється через <strong>Apple App Store</strong>. Розробник не керує та не зберігає банківські дані користувачів.</li>
+    <li class="only-android"><strong>Продовження підписки:</strong> Підписки продовжуються автоматично, якщо їх не скасувати в налаштуваннях Google Play принаймні за 24 години до закінчення поточного періоду.</li>
+    <li class="only-ios"><strong>Продовження підписки:</strong> Підписки продовжуються автоматично, якщо їх не скасувати в налаштуваннях вашого Apple ID (Підписки) принаймні за 24 години до закінчення поточного періоду.</li>
     <li><strong>Перевірка:</strong> Ми використовуємо <strong>RevenueCat</strong> для перевірки статусу вашої підписки. Доступ до преміум-функцій залежить від технічної перевірки цього сервісу.</li>
 </ul>
 
 <h2>4. Повернення коштів та скасування</h2>
-<p>Оскільки транзакції здійснюються на платформі Google, будь-який запит на повернення коштів має подаватися безпосередньо через <strong>Google Play Store</strong>.</p>
+<p class="only-android">Оскільки транзакції здійснюються на платформі Google, будь-який запит на повернення коштів має подаватися безпосередньо через <strong>Google Play Store</strong>.</p>
+<p class="only-ios">Оскільки транзакції здійснюються на платформі Apple, будь-який запит на повернення коштів має подаватися безпосередньо через <strong>Apple</strong> (reportaproblem.apple.com).</p>
 
 <h2>5. Розважальні інструменти</h2>
 <p>Додаток містить інструменти, як-от прогноз кольору очей і «На кого схожий?». Вони призначені <strong>лише для розваги</strong>: їхні результати — це оцінки без суворої медичної чи генетичної основи, вони можуть бути помилковими й не повинні використовуватися для прийняття рішень щодо здоров'я чи будь-яких інших. «На кого схожий?» порівнює пропорції облич на фото і не визначає та не доводить жодної спорідненості.</p>
@@ -71,5 +77,9 @@
     &copy; 2026 Новонароджений: ГВ та сон. Розроблено Wolf Apps Development. Усі права захищені.
 </div>
 
+<script>
+    // Android loads this page without a parameter (and without scripts); the iPhone app adds ?store=ios
+    if (new URLSearchParams(location.search).get('store') === 'ios') document.body.classList.add('store-ios');
+</script>
 </body>
 </html>

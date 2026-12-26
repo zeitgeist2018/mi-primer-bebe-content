@@ -44,6 +44,9 @@
             color: #3498db;
             text-decoration: none;
         }
+        .only-ios { display: none; }
+        body.store-ios .only-ios { display: revert; }
+        body.store-ios .only-android { display: none; }
     </style>
 </head>
 <body>
@@ -65,7 +68,8 @@
 <p>La aplicación no guarda en nuestros servidores las fotos que se usan en la herramienta «¿A quién se parece?»: se procesan en su dispositivo y no se conservan, por lo que no hay nada que eliminar al respecto.</p>
 
 <div class="warning-box">
-    <strong>Nota sobre Suscripciones Premium:</strong> La eliminación de su cuenta en la aplicación <strong>NO cancela automáticamente su suscripción activa en Google Play</strong>. Debido a que los pagos son gestionados por Google, usted debe cancelar la suscripción desde la Play Store para evitar futuros cargos.
+    <span class="only-android"><strong>Nota sobre Suscripciones Premium:</strong> La eliminación de su cuenta en la aplicación <strong>NO cancela automáticamente su suscripción activa en Google Play</strong>. Debido a que los pagos son gestionados por Google, usted debe cancelar la suscripción desde la Play Store para evitar futuros cargos.</span>
+    <span class="only-ios"><strong>Nota sobre Suscripciones Premium:</strong> La eliminación de su cuenta en la aplicación <strong>NO cancela automáticamente su suscripción activa en Apple</strong>. Debido a que los pagos son gestionados por Apple, usted debe cancelar la suscripción desde los ajustes de su ID de Apple (Suscripciones) para evitar futuros cargos.</span>
 </div>
 
 <h2>2. Datos gestionados por terceros</h2>
@@ -90,5 +94,9 @@
     &copy; 2026 Recién nacido: Tomas y Sueño. Desarrollado por Wolf Apps Development.
 </div>
 
+<script>
+    // Android loads this page without a parameter (and without scripts); the iPhone app adds ?store=ios
+    if (new URLSearchParams(location.search).get('store') === 'ios') document.body.classList.add('store-ios');
+</script>
 </body>
 </html>

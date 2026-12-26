@@ -13,6 +13,9 @@
         .warning-box { background-color: #fff4e5; border-left: 5px solid #ffa117; padding: 15px; margin: 20px 0; }
         .footer { margin-top: 50px; font-size: 0.9em; color: #7f8c8d; text-align: center; }
         a { color: #3498db; text-decoration: none; }
+        .only-ios { display: none; }
+        body.store-ios .only-ios { display: revert; }
+        body.store-ios .only-android { display: none; }
     </style>
 </head>
 <body>
@@ -34,7 +37,8 @@
 <p>Додаток не зберігає на наших серверах фото, які використовуються в інструменті «На кого схожий?»: вони обробляються на вашому пристрої й не залишаються, тому в цьому відношенні нічого видаляти не потрібно.</p>
 
 <div class="warning-box">
-    <strong>Примітка щодо преміум-підписок:</strong> Видалення вашого облікового запису в додатку <strong>НЕ скасовує автоматично вашу активну підписку в Google Play</strong>. Оскільки платежі керуються компанією Google, ви повинні скасувати підписку через Play Store, щоб уникнути подальших списань.
+    <span class="only-android"><strong>Примітка щодо преміум-підписок:</strong> Видалення вашого облікового запису в додатку <strong>НЕ скасовує автоматично вашу активну підписку в Google Play</strong>. Оскільки платежі керуються компанією Google, ви повинні скасувати підписку через Play Store, щоб уникнути подальших списань.</span>
+    <span class="only-ios"><strong>Примітка щодо преміум-підписок:</strong> Видалення вашого облікового запису в додатку <strong>НЕ скасовує автоматично вашу активну підписку в App Store</strong>. Оскільки платежі керуються компанією Apple, ви повинні скасувати підписку в налаштуваннях вашого Apple ID (Підписки), щоб уникнути подальших списань.</span>
 </div>
 
 <h2>2. Дані, що обробляються третіми сторонами</h2>
@@ -59,5 +63,9 @@
     &copy; 2026 Новонароджений: ГВ та сон. Розроблено Wolf Apps Development.
 </div>
 
+<script>
+    // Android loads this page without a parameter (and without scripts); the iPhone app adds ?store=ios
+    if (new URLSearchParams(location.search).get('store') === 'ios') document.body.classList.add('store-ios');
+</script>
 </body>
 </html>
