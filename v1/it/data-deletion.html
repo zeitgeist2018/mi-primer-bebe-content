@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eliminazione dei dati - Neonato: poppate &amp; sonno</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 25px; }
+        p { margin-bottom: 15px; }
+        ul { margin-bottom: 15px; }
+        .warning-box { background-color: #fff4e5; border-left: 5px solid #ffa117; padding: 15px; margin: 20px 0; }
+        .footer { margin-top: 50px; font-size: 0.9em; color: #7f8c8d; text-align: center; }
+        a { color: #3498db; text-decoration: none; }
+        .only-ios { display: none; }
+        body.store-ios .only-ios { display: revert; }
+        body.store-ios .only-android { display: none; }
+    </style>
+</head>
+<body>
+
+<h1>Istruzioni per l’eliminazione dei dati</h1>
+
+<p>In <strong>Neonato: poppate &amp; sonno</strong> garantiamo il tuo diritto all’oblio e la rimozione delle tue informazioni personali in conformità con la normativa sulla protezione dei dati.</p>
+
+<p>Ultimo aggiornamento: 5 novembre 2026</p>
+
+<h2>1. Quali dati vengono eliminati definitivamente?</h2>
+<p>Quando l’eliminazione viene eseguita, rimuoveremo dai nostri server attivi (Firebase) i dati dell’<strong>intero account familiare</strong>, cioè di tutti i suoi membri:</p>
+<ul>
+    <li>I profili utente (nome e indirizzo e-mail).</li>
+    <li>Tutti i registri del bebè: allattamento, pannolini, sonno, peso, altezza, cibi solidi, traguardi e dati medici.</li>
+    <li>Le liste di cose da fare e gli eventi del calendario sincronizzati.</li>
+    <li>I messaggi di feedback collegati al tuo account, le impostazioni personalizzate e le preferenze.</li>
+</ul>
+<p>L’app non conserva sui nostri server le foto usate nello strumento «A chi somiglia il bebè?»: vengono elaborate sul tuo dispositivo e non sono conservate, quindi in questo senso non c’è nulla da eliminare.</p>
+
+<div class="warning-box">
+    <span class="only-android"><strong>Nota sugli abbonamenti Premium:</strong> L’eliminazione del tuo account nell’app <strong>NON ANNULLA AUTOMATICAMENTE il tuo abbonamento attivo su Google Play</strong>. Poiché i pagamenti sono gestiti da Google, devi annullare l’abbonamento tramite il Play Store per evitare addebiti futuri.</span>
+    <span class="only-ios"><strong>Nota sugli abbonamenti Premium:</strong> L’eliminazione del tuo account nell’app <strong>NON ANNULLA AUTOMATICAMENTE il tuo abbonamento attivo sull’App Store</strong>. Poiché i pagamenti sono gestiti da Apple, devi annullare l’abbonamento nelle impostazioni del tuo ID Apple (Abbonamenti) per evitare addebiti futuri.</span>
+</div>
+
+<h2>2. Dati gestiti da terzi</h2>
+<p>Ai fini della gestione del servizio, alcuni dati tecnici vengono trattati come segue dopo l’eliminazione:</p>
+<ul>
+    <li><strong>RevenueCat:</strong> La cronologia delle transazioni viene conservata in forma anonimizzata per adempiere a obblighi legali e contabili, ma è scollegata dalla tua identità personale.</li>
+    <li><strong>Firebase Analytics:</strong> I dati d’uso precedenti restano in report statistici aggregati che non consentono di identificare i singoli utenti.</li>
+</ul>
+
+<h2>3. Procedura di eliminazione</h2>
+<h3>A. Dall’app (consigliato)</h3>
+<p>Apri il menu laterale e tocca <strong>«Elimina il mio account»</strong>. La tua richiesta viene registrata e l’app mostra l’avviso «Eliminazione dell’account programmata». I dati saranno eliminati entro un massimo di <strong>30 giorni di calendario</strong> dalla richiesta. Fino ad allora puoi toccare «Annulla eliminazione» e l’account continuerà a funzionare normalmente. Una volta eseguita, l’eliminazione è irreversibile.</p>
+<h3>B. Richiesta manuale</h3>
+<p>Se non hai accesso all’app, invia un’e-mail dall’indirizzo associato al tuo account a:</p>
+<p><a href="mailto:wolfappsdevelopment@gmail.com">wolfappsdevelopment@gmail.com</a></p>
+<p>Oggetto: «Richiesta di eliminazione dei dati». Elaboreremo la rimozione manuale da tutti i servizi associati entro un massimo di <strong>30 giorni di calendario</strong>.</p>
+
+<h2>4. Conservazione per inattività</h2>
+<p>Se l’account non mostra alcuna attività per 24 mesi, il sistema può procedere all’eliminazione automatica dei dati per garantire la sicurezza delle informazioni vecchie.</p>
+
+<div class="footer">
+    &copy; 2026 Neonato: poppate &amp; sonno. Sviluppato da Wolf Apps Development.
+</div>
+
+<script>
+    // Android loads this page without a parameter (and without scripts); the iPhone app adds ?store=ios
+    if (new URLSearchParams(location.search).get('store') === 'ios') document.body.classList.add('store-ios');
+</script>
+</body>
+</html>

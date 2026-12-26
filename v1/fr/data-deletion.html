@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suppression des données - Nouveau-né : tétées &amp; sommeil</title>
+    <style>
+        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; max-width: 800px; margin: 0 auto; padding: 20px; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 25px; }
+        p { margin-bottom: 15px; }
+        ul { margin-bottom: 15px; }
+        .warning-box { background-color: #fff4e5; border-left: 5px solid #ffa117; padding: 15px; margin: 20px 0; }
+        .footer { margin-top: 50px; font-size: 0.9em; color: #7f8c8d; text-align: center; }
+        a { color: #3498db; text-decoration: none; }
+        .only-ios { display: none; }
+        body.store-ios .only-ios { display: revert; }
+        body.store-ios .only-android { display: none; }
+    </style>
+</head>
+<body>
+
+<h1>Instructions de suppression des données</h1>
+
+<p>Chez <strong>Nouveau-né : tétées &amp; sommeil</strong>, nous garantissons votre droit à l’oubli et la suppression de vos informations personnelles conformément à la réglementation sur la protection des données.</p>
+
+<p>Dernière mise à jour : 5 novembre 2026</p>
+
+<h2>1. Quelles données sont supprimées définitivement ?</h2>
+<p>Lorsque la suppression est effectuée, nous supprimons de nos serveurs actifs (Firebase) les données de l’<strong>ensemble du compte familial</strong>, c’est-à-dire de tous ses membres :</p>
+<ul>
+    <li>Les profils utilisateurs (nom et adresse e-mail).</li>
+    <li>Tous les enregistrements du bébé : allaitement, couches, sommeil, poids, taille, aliments solides, étapes de développement et données médicales.</li>
+    <li>Les listes de tâches et les événements de calendrier synchronisés.</li>
+    <li>Les messages de retour liés à votre compte, les réglages personnalisés et les préférences.</li>
+</ul>
+<p>L’application ne conserve pas sur nos serveurs les photos utilisées dans l’outil « À qui ressemble bébé ? » : elles sont traitées sur votre appareil et ne sont pas conservées, il n’y a donc rien à supprimer à ce sujet.</p>
+
+<div class="warning-box">
+    <span class="only-android"><strong>Remarque sur les abonnements Premium :</strong> La suppression de votre compte dans l’application <strong>N’ANNULE PAS AUTOMATIQUEMENT votre abonnement actif sur Google Play</strong>. Les paiements étant gérés par Google, vous devez annuler votre abonnement via le Play Store pour éviter de futurs prélèvements.</span>
+    <span class="only-ios"><strong>Remarque sur les abonnements Premium :</strong> La suppression de votre compte dans l’application <strong>N’ANNULE PAS AUTOMATIQUEMENT votre abonnement actif sur l’App Store</strong>. Les paiements étant gérés par Apple, vous devez annuler votre abonnement dans les réglages de votre identifiant Apple (Abonnements) pour éviter de futurs prélèvements.</span>
+</div>
+
+<h2>2. Données gérées par des tiers</h2>
+<p>Pour la gestion du service, certaines données techniques sont traitées comme suit après la suppression :</p>
+<ul>
+    <li><strong>RevenueCat :</strong> L’historique des transactions est conservé sous forme anonymisée pour respecter les obligations légales et comptables, mais il est dissocié de votre identité personnelle.</li>
+    <li><strong>Firebase Analytics :</strong> Les données d’utilisation antérieures subsistent dans des rapports statistiques agrégés qui ne permettent pas d’identifier individuellement un utilisateur.</li>
+</ul>
+
+<h2>3. Procédure de suppression</h2>
+<h3>A. Depuis l’application (recommandé)</h3>
+<p>Ouvrez le menu latéral et touchez <strong>« Supprimer mon compte »</strong>. Votre demande est enregistrée et l’application affiche l’avis « Suppression du compte programmée ». Les données seront supprimées dans un délai maximum de <strong>30 jours calendaires</strong> à compter de la demande. D’ici là, vous pouvez toucher « Annuler la suppression » et le compte continuera de fonctionner normalement. Une fois effectuée, la suppression est irréversible.</p>
+<h3>B. Demande manuelle</h3>
+<p>Si vous n’avez pas accès à l’application, envoyez un e-mail depuis l’adresse associée à votre compte à :</p>
+<p><a href="mailto:wolfappsdevelopment@gmail.com">wolfappsdevelopment@gmail.com</a></p>
+<p>Objet : « Demande de suppression de données ». Nous traiterons la suppression manuelle auprès de tous les services associés dans un délai maximum de <strong>30 jours calendaires</strong>.</p>
+
+<h2>4. Conservation en cas d’inactivité</h2>
+<p>Si le compte ne présente aucune activité pendant 24 mois, le système peut procéder à la suppression automatique des données afin de garantir la sécurité des anciennes informations.</p>
+
+<div class="footer">
+    &copy; 2026 Nouveau-né : tétées &amp; sommeil. Développé par Wolf Apps Development.
+</div>
+
+<script>
+    // Android loads this page without a parameter (and without scripts); the iPhone app adds ?store=ios
+    if (new URLSearchParams(location.search).get('store') === 'ios') document.body.classList.add('store-ios');
+</script>
+</body>
+</html>
